@@ -313,6 +313,10 @@ footer{border-top:0}
 }
 @media(max-width:899px){.hero::after{background:linear-gradient(180deg,#06070BB3 0%,transparent 25%,transparent 40%,#06070B 94%)}}
 .sobre .foto img{object-position:50% 62%}
+.pausa{position:absolute;z-index:3;right:max(20px,env(safe-area-inset-right,0px));bottom:28px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.pausa:hover{background:rgba(255,255,255,.26)}
+.pausa svg{width:16px;height:16px}
+@media(min-width:900px){.pausa{right:max(36px,calc((100vw - 1120px)/2 + 36px));bottom:40px}}
 
 /* Ajustes de celular */
 .linha-show.top h3::after{display:inline-block;white-space:nowrap}
@@ -351,6 +355,7 @@ footer{border-top:0}
 <header class="hero" id="topo">
   <div class="hero-bg" aria-hidden="true"></div>
   <video class="hero-video" src="video/show.mp4" poster="video/show-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Trechos do Roo777 ao vivo em festival"></video>
+  <button type="button" class="pausa" id="pausa" aria-label="Pausar vídeo"></button>
   <div class="wrap">
     <span class="rotulo">Distrito 7 apresenta</span>
     <h1 class="logo-hero"><img src="fotos/logo-roo.png" alt="Roo777"></h1>
@@ -596,10 +601,14 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
   });
 }
 
-/* Vídeo do topo: respeita "reduzir movimento" */
-(() => { const v = document.querySelector(".hero-video"); if (!v) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
-  else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } })();
+/* Vídeo do topo: mudo, em loop, com botão de pausar */
+(() => { const v = document.querySelector(".hero-video"), b = document.getElementById("pausa"); if (!v) return;
+  const tocar = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  tocar(); document.addEventListener("visibilitychange", () => { if (!document.hidden && !v.dataset.parado) tocar(); });
+  const icone = () => { b.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; b.setAttribute("aria-label", v.paused ? "Tocar vídeo" : "Pausar vídeo"); };
+  v.addEventListener("play", icone); v.addEventListener("pause", icone); icone();
+  b.addEventListener("click", () => { if (v.paused) { delete v.dataset.parado; tocar(); } else { v.dataset.parado = "1"; v.pause(); } });
+})();
 </script>
 </body>
 </html>
