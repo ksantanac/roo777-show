@@ -602,7 +602,7 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
 
 /* Vídeo do topo: mudo, em loop, com botão de pausar */
 (() => { const v = document.querySelector(".hero-video"), b = document.getElementById("pausa"); if (!v) return;
-  v.src = innerWidth >= 900 ? "video/show-hd.mp4" : "video/show.mp4";
+  v.src = innerWidth >= 900 ? "video/show-hd.mp4?v=2" : "video/show.mp4?v=2";
   const tocar = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   tocar(); document.addEventListener("visibilitychange", () => { if (!document.hidden && !v.dataset.parado) tocar(); });
   const icone = () => { b.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; b.setAttribute("aria-label", v.paused ? "Tocar vídeo" : "Pausar vídeo"); };
