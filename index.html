@@ -1,0 +1,461 @@
+<title>Roo777 · Contrate o show</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Layout: página de artista guiada por foto, como pôster de show: seções alternam foto em tela cheia e faixas escuras; a identidade vem do cartão de visita (preto, azul elétrico de palco, letra cromada) */
+:root{
+  --preto:#06070B;
+  --noite:#0B0E17;
+  --placa:#111523;
+  --linha:#20273A;
+  --azul:#2F62FF;
+  --azul-luz:#9DB6FF;
+  --prata:#DCE1EA;
+  --texto:#E8EBF1;
+  --apagado:#8B93A7;
+  --zap:#25D366;
+  --f-display:"Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --f-corpo:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--texto);font-family:var(--f-corpo);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--azul-luz);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.rotulo{font-size:.72rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--azul-luz)}
+.titulo{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0;font-size:clamp(2.4rem,6vw,3.8rem);text-wrap:balance}
+.titulo-linha{display:grid;gap:12px;margin-bottom:36px}
+.titulo-linha::after{content:"";width:72px;height:2px;background:var(--azul)}
+.cromo{background:linear-gradient(180deg,#FFFFFF 0%,#C9D0DC 38%,#6E7891 52%,#E9EDF4 64%,#9AA4B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .84rem var(--f-corpo);letter-spacing:.14em;text-transform:uppercase;padding:16px 26px;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul:hover{background:#4B78FF}
+.btn-linha{border-color:#ffffff55;color:var(--texto);background:transparent}
+.btn-linha:hover{border-color:#fff;background:#ffffff10}
+.btn-zap{background:var(--zap);color:#04210E}
+
+/* Navegação */
+.nav{position:absolute;top:0;left:0;right:0;z-index:10;padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav .logo{font-family:var(--f-display);font-size:1.6rem;letter-spacing:.06em}
+.nav ul{display:none;list-style:none;margin:0;padding:0;gap:30px;font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.nav ul a{opacity:.8;transition:opacity .2s}
+.nav ul a:hover{opacity:1}
+.nav .btn{padding:11px 18px;font-size:.72rem}
+@media(min-width:900px){.nav ul{display:flex}}
+
+/* Hero */
+.hero{position:relative;min-height:clamp(560px,88vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:var(--preto)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,#06070BCC 0%,transparent 22%,transparent 50%,#06070B 96%),
+  radial-gradient(60% 50% at 50% 100%,#2F62FF33,transparent 70%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px;display:grid;gap:18px}
+.hero h1{font-family:var(--f-display);font-weight:400;margin:0;line-height:.82;font-size:clamp(5.4rem,22vw,15rem);letter-spacing:.01em}
+.hero .sub{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:.8rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--prata)}
+.hero .sub span+span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--azul);margin-right:26px;vertical-align:middle;transform:translateY(-1px)}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+
+/* Faixa de números */
+.faixa{border-block:1px solid var(--linha);background:var(--noite)}
+.faixa .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.faixa .wrap{grid-template-columns:repeat(4,1fr)}}
+.faixa div div{padding:26px 0 24px}
+.faixa div div + div{border-left:1px solid var(--linha);padding-left:22px}
+@media(max-width:819px){.faixa div div:nth-child(3){border-left:0;padding-left:0}.faixa div div:nth-child(n+3){border-top:1px solid var(--linha)}}
+.faixa strong{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,5vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
+.faixa span{font-size:.82rem;color:var(--apagado)}
+
+/* Sobre */
+.sobre{display:grid;background:var(--preto)}
+@media(min-width:860px){.sobre{grid-template-columns:1fr 1fr;min-height:560px}}
+.sobre .texto{padding-block:clamp(64px,9vw,110px);padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;justify-content:center}
+@media(min-width:860px){.sobre .texto{padding-left:max(20px,calc((100vw - 1120px)/2 + 20px));padding-right:56px}}
+.sobre blockquote{margin:0 0 22px;font-size:clamp(1.25rem,2.4vw,1.55rem);font-weight:300;line-height:1.4;color:var(--prata);max-width:30ch}
+.sobre p{margin:0 0 16px;color:var(--apagado);max-width:58ch}
+.sobre .assin{margin-top:18px;font-family:var(--f-display);font-size:1.4rem;letter-spacing:.08em;color:var(--texto)}
+.sobre .foto{position:relative;min-height:440px;overflow:hidden}
+.sobre .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.sobre .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--preto),transparent 20%)}
+@media(min-width:860px){.sobre .foto::after{background:linear-gradient(90deg,var(--preto) 0%,transparent 35%)}}
+
+/* Seções padrão */
+.secao{padding-block:clamp(72px,10vw,120px);background:var(--noite)}
+.secao.escura{background:var(--preto)}
+
+/* Música */
+.musica{display:grid;gap:48px}
+@media(min-width:900px){.musica{grid-template-columns:1.1fr .9fr;gap:64px}}
+.clipe{position:relative;display:block;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:#000}
+.clipe img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .6s ease}
+.clipe:hover img{transform:scale(1.03)}
+.clipe::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000000CC,transparent 55%)}
+.clipe .play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:1px solid #ffffffaa;border-radius:50%;display:grid;place-items:center;background:#06070B55;backdrop-filter:blur(4px)}
+.clipe .play svg{width:24px;height:24px;margin-left:4px}
+.clipe .info{position:absolute;z-index:2;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.clipe .info b{font-family:var(--f-display);font-weight:400;font-size:1.7rem;letter-spacing:.03em;line-height:1}
+.clipe .info small{color:var(--prata);font-size:.8rem}
+.clipes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}
+.clipes a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linha);font-size:.9rem;color:var(--apagado);transition:color .2s}
+.clipes a:hover{color:var(--texto)}
+.clipes span:last-child{font-variant-numeric:tabular-nums}
+.faixas{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.faixas a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 14px;background:var(--placa);transition:background .2s}
+.faixas a:hover{background:#18203A}
+.faixas .bolinha{width:34px;height:34px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center}
+.faixas .bolinha svg{width:12px;height:12px;margin-left:2px}
+.faixas b{display:block;font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faixas small{display:block;color:var(--apagado);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faixas .plays{text-align:right;font-size:.8rem;color:var(--azul-luz);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mais{display:inline-flex;margin-top:22px;font-size:.76rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--prata);border-bottom:1px solid var(--azul);padding-bottom:4px}
+
+/* Formatos sobre foto */
+.formatos{position:relative;padding-block:clamp(80px,11vw,140px);overflow:hidden;background:var(--preto)}
+.formatos > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:.55}
+.formatos::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06070B 0%,#06070BE6 45%,#06070B66 100%)}
+.formatos .wrap{position:relative;z-index:2}
+.painel{max-width:780px;background:#06070BD9;border:1px solid var(--linha);backdrop-filter:blur(6px)}
+.painel .cab{padding:24px 26px 0}
+.painel .cab p{margin:12px 0 0;color:var(--apagado);font-size:.92rem;max-width:56ch}
+.linha-show{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 26px;border-top:1px solid var(--linha)}
+.painel .cab + .linha-show{margin-top:22px}
+@media(min-width:720px){.linha-show{grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:24px}}
+.linha-show .dur{font-family:var(--f-display);font-size:1.9rem;line-height:1;color:var(--azul-luz);font-variant-numeric:tabular-nums}
+.linha-show .dur small{display:block;font-family:var(--f-corpo);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--apagado);margin-top:6px}
+.linha-show h3{margin:0;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.linha-show p{margin:4px 0 0;color:var(--apagado);font-size:.9rem}
+.linha-show .preco{font-size:.8rem;color:var(--prata);margin-top:8px;display:block}
+.linha-show .btn{padding:12px 18px;font-size:.72rem;white-space:nowrap}
+.linha-show.top{background:linear-gradient(90deg,#2F62FF22,transparent 70%)}
+.linha-show.top h3::after{content:"Mais pedido";margin-left:10px;font-size:.62rem;letter-spacing:.18em;padding:3px 7px;background:var(--azul);color:#fff;vertical-align:middle}
+
+/* Material do contratante */
+.material{display:grid;gap:2px}
+@media(min-width:760px){.material{grid-template-columns:repeat(3,1fr)}}
+.mat{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:24px;overflow:hidden;background:#000}
+.mat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .4s,transform .6s}
+.mat:hover img{opacity:.75;transform:scale(1.04)}
+.mat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06070B 5%,transparent 70%)}
+.mat > *:not(img){position:relative;z-index:2}
+.mat b{font-family:var(--f-display);font-weight:400;font-size:2rem;letter-spacing:.03em;line-height:1}
+.mat span{color:var(--prata);font-size:.88rem;margin-top:6px}
+.mat i{font-style:normal;margin-top:14px;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--azul-luz)}
+.precisa{display:grid;gap:0;margin-top:48px;border-top:1px solid var(--linha)}
+@media(min-width:760px){.precisa{grid-template-columns:repeat(4,1fr)}}
+.precisa div{padding:20px 20px 20px 0}
+@media(min-width:760px){.precisa div + div{border-left:1px solid var(--linha);padding-left:20px}}
+@media(max-width:759px){.precisa div{border-bottom:1px solid var(--linha)}}
+.precisa dt{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--apagado)}
+.precisa dd{margin:6px 0 0;font-size:.95rem}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(150px,22vw,260px);gap:4px;background:var(--preto)}
+@media(min-width:820px){.galeria{grid-template-columns:repeat(4,1fr)}}
+.galeria figure{margin:0;overflow:hidden;position:relative}
+.galeria img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05);transition:transform .6s}
+.galeria figure:hover img{transform:scale(1.05)}
+.galeria .g-grande{grid-column:span 2;grid-row:span 2}
+.galeria .g-alta{grid-row:span 2}
+.galeria .g-insta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:22px;background:var(--azul);color:#fff}
+.galeria .g-insta b{font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1}
+.galeria .g-insta span{font-size:.85rem;opacity:.85}
+
+/* Contato */
+.contato{display:grid;gap:48px}
+@media(min-width:900px){.contato{grid-template-columns:.85fr 1.15fr;gap:72px}}
+.contato .lado p{color:var(--apagado);margin:0 0 26px;max-width:42ch}
+.dados{display:grid;gap:14px;margin:0}
+.dados div{display:grid;gap:2px}
+.dados dt{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--apagado)}
+.dados dd{margin:0;font-size:1.05rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dados .num{font-variant-numeric:tabular-nums;user-select:all}
+.mini{font:600 .68rem var(--f-corpo);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--linha);background:transparent;color:var(--prata);cursor:pointer}
+form{display:grid;gap:22px}
+.campos{display:grid;gap:22px}
+@media(min-width:560px){.campos{grid-template-columns:1fr 1fr}}
+.campo{display:grid;gap:4px;min-width:0}
+.campo.cheio{grid-column:1/-1}
+label{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--apagado)}
+input,select,textarea{width:100%;font:400 1rem var(--f-corpo);color:var(--texto);background:transparent;border:0;border-bottom:1px solid #2A3250;border-radius:0;padding:10px 0}
+select option{background:var(--noite)}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--azul)}
+.previa{margin:0;padding:16px;background:var(--placa);border-left:2px solid var(--azul);font:400 .84rem/1.6 var(--f-corpo);color:var(--apagado);white-space:pre-wrap}
+
+footer{background:var(--preto);border-top:1px solid var(--linha);padding-block:40px 120px;font-size:.84rem;color:var(--apagado)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer .redes{display:flex;gap:22px;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+footer .redes a:hover{color:var(--texto)}
+footer .logo{font-family:var(--f-display);font-size:1.3rem;letter-spacing:.06em;color:var(--texto)}
+
+/* Barra fixa no celular */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:12px;align-items:center;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:#06070BF0;backdrop-filter:blur(10px);border-top:1px solid var(--linha)}
+.barra .info{flex:1;min-width:0;line-height:1.25}
+.barra .info b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.15rem;letter-spacing:.05em}
+.barra .info span{font-size:.76rem;color:var(--apagado)}
+.barra .btn{padding:13px 18px;font-size:.72rem}
+@media(min-width:900px){.barra{display:none}footer{padding-bottom:40px}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a class="logo cromo" href="#topo">ROO777</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#musica">Música</a></li>
+      <li><a href="#formatos">Shows</a></li>
+      <li><a href="#material">Contratante</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-azul" href="#contato">Contratar</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <img src="fotos/palco-costas.jpg" alt="Roo777 de costas no palco, sob luz azul, diante do público">
+  <div class="wrap">
+    <span class="rotulo">Distrito 7 apresenta</span>
+    <h1 class="cromo">ROO777</h1>
+    <div class="sub"><span>Trap</span><span>R&amp;B</span><span>Funk</span><span>Zona Oeste · SP</span></div>
+    <div class="acoes">
+      <a class="btn btn-azul" href="#formatos">Ver formatos de show</a>
+      <a class="btn btn-linha" target="_blank" rel="noopener" href="https://open.spotify.com/artist/5RqgscTuqlmGGaE076Og2q">Ouvir no Spotify</a>
+    </div>
+  </div>
+</header>
+
+<section class="faixa" aria-label="Números">
+  <div class="wrap">
+    <div><strong>43,4 mil</strong><span>ouvintes mensais no Spotify</span></div>
+    <div><strong>7,3 mi</strong><span>de plays nos 5 sons mais ouvidos</span></div>
+    <div><strong>2,6 mi</strong><span>de plays só em “Descomunal Funk”</span></div>
+    <div><strong>7,6 mil</strong><span>seguidores no Instagram</span></div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="texto">
+    <span class="rotulo" style="margin-bottom:14px">Sobre o Roo</span>
+    <h2 class="titulo" style="margin-bottom:26px">Da zona oeste pro palco</h2>
+    <blockquote>Cresceu entre músicos da família e transformou isso em show: trap, R&amp;B e funk no mesmo set.</blockquote>
+    <p>Nascido e criado na zona oeste de São Paulo, Roo começou a lançar o próprio trabalho em 2021 e chamou atenção pelas letras, pelas melodias e pela facilidade de transitar entre estilos a cada projeto.</p>
+    <p>Com parceiros como Mene, 7hii e Moreir4, os singles de 2025 passaram de 7 milhões de reproduções. No palco, o repertório mistura os hits que o público já canta com lançamentos que ainda vão estourar.</p>
+    <span class="assin">Roo777 · Distrito 7</span>
+  </div>
+  <div class="foto"><img src="fotos/palco-luz.jpg" alt="Roo777 cantando com o microfone sob refletores azuis"></div>
+</section>
+
+<section class="secao" id="musica">
+  <div class="wrap">
+    <div class="titulo-linha"><span class="rotulo">Música</span><h2 class="titulo">O que a pista já canta</h2></div>
+    <div class="musica">
+      <div>
+        <a class="clipe" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Chica+Cubana+Roo777+Mene+videoclipe">
+          <img src="fotos/palco-fumaca.jpg" alt="Roo777 no palco com fumaça e luz azul">
+          <span class="play"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <span class="info"><b>Chica Cubana</b><small>Videoclipe oficial · 1:37</small></span>
+        </a>
+        <ul class="clipes" id="clipes"></ul>
+      </div>
+      <div>
+        <ol class="faixas" id="faixas"></ol>
+        <a class="mais" target="_blank" rel="noopener" href="https://open.spotify.com/artist/5RqgscTuqlmGGaE076Og2q">Discografia completa no Spotify</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="formatos" id="formatos">
+  <img src="fotos/microfone.jpg" alt="">
+  <div class="wrap">
+    <div class="painel">
+      <div class="cab">
+        <span class="rotulo">Formatos de show</span>
+        <h2 class="titulo" style="margin-top:10px">Escolha o show do seu evento</h2>
+        <p>Para casas noturnas, festas, festivais e eventos privados. O valor depende da cidade e da data; o orçamento sai pelo WhatsApp com tudo fechado.</p>
+      </div>
+      <div id="linhas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao escura" id="material">
+  <div class="wrap">
+    <div class="titulo-linha"><span class="rotulo">Para o contratante</span><h2 class="titulo">Tudo pra fechar a data</h2></div>
+    <div class="material">
+      <a class="mat" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1RSb_3jnDWmOkbq2lT_nQk9HhHmcje6LB?usp=drive_link">
+        <img src="fotos/palco-fumaca.jpg" alt=""><b>Mídia kit</b><span>Release, números e apresentação do artista</span><i>Abrir pasta →</i></a>
+      <a class="mat" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1XXmgaXBozBuvYRUR0Mq-NzVFEcSrbL5e?usp=drive_link">
+        <img src="fotos/microfone.jpg" alt=""><b>Rider técnico</b><span>Som, palco, camarim e mapa de palco</span><i>Abrir pasta →</i></a>
+      <a class="mat" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1_ELdc_jaxJzUpKsPe6oKbar6JsfKa1Xc?usp=drive_link">
+        <img src="fotos/palco-luz.jpg" alt=""><b>Fotos em alta</b><span>Para divulgar o evento e montar o flyer</span><i>Abrir pasta →</i></a>
+    </div>
+    <dl class="precisa" id="precisa"></dl>
+  </div>
+</section>
+
+<section class="galeria" aria-label="Fotos de show">
+  <figure class="g-grande"><img src="fotos/palco-costas.jpg" alt="Roo777 no palco de um festival"></figure>
+  <figure class="g-alta"><img src="fotos/palco-fumaca.jpg" alt="Roo777 cantando com fumaça no palco"></figure>
+  <figure><img src="fotos/microfone.jpg" alt="Roo777 de jaqueta, cantando ao microfone"></figure>
+  <a class="g-insta" target="_blank" rel="noopener" href="https://www.instagram.com/roopaulinoo/"><b>@roopaulinoo</b><span>Mais fotos e bastidores no Instagram</span></a>
+</section>
+
+<section class="secao" id="contato">
+  <div class="wrap contato">
+    <div class="lado">
+      <div class="titulo-linha"><span class="rotulo">Contrate</span><h2 class="titulo">Sua data ainda está livre?</h2></div>
+      <p>Mande os dados do evento. A mensagem já vai montada para o WhatsApp de shows e a resposta volta com disponibilidade e valor.</p>
+      <dl class="dados">
+        <div><dt>Shows &amp; business</dt><dd><span class="num" id="num"></span><button class="mini" type="button" id="copiar">Copiar</button><span id="copiado" aria-live="polite" style="font-size:.8rem;color:var(--azul-luz)"></span></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/roopaulinoo/" target="_blank" rel="noopener">@roopaulinoo</a></dd></div>
+        <div><dt>Selo</dt><dd><a href="https://www.instagram.com/distrito7.ent/" target="_blank" rel="noopener">@distrito7.ent</a></dd></div>
+      </dl>
+    </div>
+    <form id="form">
+      <div class="campos">
+        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" placeholder="Ex.: Lucas Andrade"></div>
+        <div class="campo"><label for="f-casa">Casa / produtora</label><input id="f-casa" placeholder="Ex.: Club Noir"></div>
+        <div class="campo"><label for="f-tipo">Tipo de evento</label>
+          <select id="f-tipo"><option>Casa noturna / balada</option><option>Festival</option><option>Evento privado / aniversário</option><option>Evento de marca</option><option>Outro</option></select></div>
+        <div class="campo"><label for="f-formato">Formato</label><select id="f-formato"></select></div>
+        <div class="campo"><label for="f-data">Data</label><input id="f-data" type="date"></div>
+        <div class="campo"><label for="f-cidade">Cidade</label><input id="f-cidade" placeholder="Ex.: Osasco - SP"></div>
+        <div class="campo"><label for="f-publico">Público esperado</label><input id="f-publico" placeholder="Ex.: 800 pessoas"></div>
+        <div class="campo"><label for="f-som">Tem som e palco?</label>
+          <select id="f-som"><option>Sim, estrutura completa</option><option>Parcial</option><option>Não, preciso de ajuda</option></select></div>
+        <div class="campo cheio"><label for="f-obs">Observações</label><textarea id="f-obs" placeholder="Horário, line-up, outros artistas da noite..."></textarea></div>
+      </div>
+      <pre class="previa" id="previa" aria-label="Prévia da mensagem"></pre>
+      <a class="btn btn-zap" id="enviar" target="_blank" rel="noopener"></a>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><span class="logo cromo">ROO777</span>&nbsp;&nbsp;© 2026 Roo Paulino · Distrito 7</span>
+    <div class="redes">
+      <a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5RqgscTuqlmGGaE076Og2q">Spotify</a>
+      <a target="_blank" rel="noopener" href="https://www.instagram.com/roopaulinoo/">Instagram</a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Roo777">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<div class="barra">
+  <div class="info"><b class="cromo">ROO777</b><span>Shows · Trap, R&amp;B e Funk</span></div>
+  <a class="btn btn-zap" id="zap-barra" target="_blank" rel="noopener"></a>
+</div>
+
+<script>
+/* ==========================================================================
+   DADOS EDITÁVEIS. Troque aqui o que mudar (preços, número, formatos).
+   ========================================================================== */
+const WHATSAPP = "5511978726568";   // número do cartão de visita (DDI+DDD+número)
+
+// preco: deixe "" para mostrar "Valor sob consulta"
+const FORMATOS = [
+  { nome:"Pocket show", dur:"40", desc:"Roo + DJ. Os hits principais num set curto, ideal para dividir a noite com outras atrações.", preco:"" },
+  { nome:"Show completo", dur:"60", desc:"Roo + DJ + backing vocal. Repertório completo, entrada com intro e momento de interação com o público.", preco:"", top:true },
+  { nome:"Show com participação", dur:"75", desc:"Show completo com participação de parceiros do Distrito 7, conforme agenda.", preco:"" }
+];
+
+const FAIXAS = [
+  ["Descomunal Funk","Mene, Roo777, WL DÚ VS OFC","2.629.529"],
+  ["Descomunal","Mene, Roo777, Moreir4","2.180.608"],
+  ["Menina Selvagem","Mene, Roo777, 7hii","1.805.399"],
+  ["Chica Cubana","Roo777, Mene, WL DÚ VS OFC, 7hii","707.097"],
+  ["TBT","Roo777, Lezin, 7hii","16.081"]
+];
+
+const CLIPES = [
+  ["Dois Enganados · Roo777, Annick","2:54"],
+  ["Jeito Perigoso · MC Vive7, Roo777 e Mene","2:01"],
+  ["Descomunal · Mene, Roo777 e Moreir4","2:46"],
+  ["Menina Selvagem · Mene, Roo777","3:02"]
+];
+
+const PRECISA = [
+  ["Antecedência","Reserve com pelo menos 15 dias"],
+  ["Passagem de som","Chegada 1h antes do horário"],
+  ["Camarim","Espaço reservado para a equipe"],
+  ["Reserva","Sinal para garantir a data"]
+];
+
+/* ========================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const zap = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const fmtNum = n => `(${n.slice(2,4)}) ${n.slice(4,9)}-${n.slice(9)}`;
+const icZap = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.2z"/></svg>';
+const icPlay = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
+const SPOTIFY = "https://open.spotify.com/artist/5RqgscTuqlmGGaE076Og2q";
+
+$("faixas").innerHTML = FAIXAS.map(([t,a,p]) => `
+  <li><a href="${SPOTIFY}" target="_blank" rel="noopener">
+    <span class="bolinha">${icPlay}</span>
+    <span style="min-width:0"><b>${esc(t)}</b><small>${esc(a)}</small></span>
+    <span class="plays">${esc(p)}<br><small style="color:var(--apagado)">plays</small></span>
+  </a></li>`).join("");
+
+$("clipes").innerHTML = CLIPES.map(([t,d]) => `<li><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t.replace("·","") + " videoclipe")}"><span>${esc(t)}</span><span>${d}</span></a></li>`).join("");
+
+$("linhas").innerHTML = FORMATOS.map((f,i) => `
+  <div class="linha-show${f.top ? " top" : ""}">
+    <div class="dur">${f.dur} min<small>de show</small></div>
+    <div><h3>${esc(f.nome)}</h3><p>${esc(f.desc)}</p><span class="preco">${f.preco ? "A partir de " + esc(f.preco) : "Valor sob consulta"}</span></div>
+    <a class="btn ${f.top ? "btn-azul" : "btn-linha"}" href="#contato" data-f="${i}">Pedir orçamento</a>
+  </div>`).join("");
+
+$("precisa").innerHTML = PRECISA.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+$("num").textContent = fmtNum(WHATSAPP);
+$("zap-barra").href = zap("Olá! Vi o material do Roo777 e quero saber a disponibilidade de show.");
+$("zap-barra").innerHTML = icZap + "Contratar";
+$("enviar").innerHTML = icZap + "Enviar pelo WhatsApp";
+$("f-formato").innerHTML = FORMATOS.map((f,i) => `<option value="${i}"${f.top ? " selected" : ""}>${esc(f.nome)} · ${f.dur} min</option>`).join("") + `<option value="x">Ainda não sei</option>`;
+
+function msg(){
+  const v = id => $(id).value.trim();
+  const fi = v("f-formato");
+  let d = v("f-data"); if (d) { const [a,m,dd] = d.split("-"); d = `${dd}/${m}/${a}`; }
+  const l = [
+    "Olá! Quero um orçamento de show do Roo777.", "",
+    `Nome: ${v("f-nome") || "-"}`,
+    `Casa/produtora: ${v("f-casa") || "-"}`,
+    `Evento: ${v("f-tipo")}`,
+    `Formato: ${fi === "x" ? "Ainda não sei" : FORMATOS[+fi].nome}`,
+    `Data: ${d || "a definir"}`,
+    `Cidade: ${v("f-cidade") || "-"}`,
+    `Público: ${v("f-publico") || "-"}`,
+    `Estrutura: ${v("f-som")}`
+  ];
+  if (v("f-obs")) l.push(`Obs.: ${v("f-obs")}`);
+  return l.join("\n");
+}
+function atualizar(){ const m = msg(); $("previa").textContent = m; $("enviar").href = zap(m); }
+$("form").addEventListener("input", atualizar);
+$("form").addEventListener("submit", e => e.preventDefault());
+document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { $("f-formato").value = b.dataset.f; atualizar(); }));
+atualizar();
+
+$("copiar").addEventListener("click", () => {
+  navigator.clipboard.writeText(fmtNum(WHATSAPP)).then(() => { $("copiado").textContent = "Copiado"; })
+    .catch(() => { const r = document.createRange(); r.selectNodeContents($("num")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copiado").textContent = "Selecionado"; });
+});
+</script>
