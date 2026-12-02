@@ -296,6 +296,19 @@ form .btn-zap{justify-self:start}
 
 footer{border-top:0}
 
+/* Ajustes de celular */
+.linha-show.top h3::after{display:inline-block;white-space:nowrap}
+.hero .rotulo,.hero .sub{text-shadow:0 2px 12px rgba(0,0,0,.85)}
+@media(max-width:600px){
+  .hero .sub{gap:6px 0;font-size:.72rem;letter-spacing:.2em}
+  .hero .sub span+span::before{margin:0 12px}
+  .hero .acoes .btn{flex:1 1 100%}
+  .clipe .info{flex-direction:column;align-items:flex-start;gap:6px;left:16px;right:16px;bottom:14px}
+  .clipe .play{width:60px;height:60px;top:42%}
+  .linha-show .btn{width:100%}
+  .num-card{padding-top:20px}
+}
+
 /* Barra do celular: flutua, sem borda */
 .barra{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));
   padding:8px 8px 8px 20px;border:0;border-radius:999px;background:rgba(12,15,26,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -10px rgba(0,0,0,.9)}
