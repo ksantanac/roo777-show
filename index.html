@@ -260,7 +260,8 @@ body{margin:0}
 .faixas a{background:transparent;border:0;border-radius:12px;padding:12px 14px;transition:background .25s}
 .faixas li:nth-child(odd) a{background:rgba(255,255,255,.035)}
 .faixas a:hover{background:rgba(47,98,255,.16)}
-.faixas .bolinha{border:0;background:var(--azul);box-shadow:0 8px 18px -6px rgba(47,98,255,.9)}
+.faixas .bolinha{border:0;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:none;transition:background .25s}
+.faixas a:hover .bolinha{background:rgba(255,255,255,.22)}
 .mais{border:0;padding:0;gap:10px;align-items:center}
 .mais::after{content:"→";color:var(--azul-luz)}
 
@@ -317,6 +318,13 @@ footer{border-top:0}
 .pausa:hover{background:rgba(255,255,255,.26)}
 .pausa svg{width:16px;height:16px}
 @media(min-width:900px){.pausa{right:max(36px,calc((100vw - 1120px)/2 + 36px));bottom:40px}}
+
+/* Capa do clipe */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.clipe img{object-position:50% 50%}
+.clipe::after{background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 35%)}
+.clipe .play{left:auto;right:22px;top:22px;transform:none;width:58px;height:58px}
+.clipe .info{justify-content:flex-start}
 
 /* Ajustes de celular */
 .linha-show.top h3::after{display:inline-block;white-space:nowrap}
@@ -393,9 +401,9 @@ footer{border-top:0}
     <div class="musica">
       <div>
         <a class="clipe" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Chica+Cubana+Roo777+Mene+videoclipe">
-          <img src="fotos/palco-fumaca.jpg" alt="Roo777 no palco com fumaça e luz azul">
+          <img src="fotos/capa-chica-cubana.jpg" alt="Capa do clipe Chica Cubana, de Roo e Mene">
           <span class="play"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-          <span class="info"><b>Chica Cubana</b><small>Videoclipe oficial · 1:37</small></span>
+          <span class="info"><b class="sr">Chica Cubana</b><small>Assistir ao videoclipe oficial · 1:37</small></span>
         </a>
         <ul class="clipes" id="clipes"></ul>
       </div>
@@ -498,9 +506,9 @@ const WHATSAPP = "5511978726568";   // número do cartão de visita (DDI+DDD+nú
 
 // preco: deixe "" para mostrar "Valor sob consulta"
 const FORMATOS = [
-  { nome:"Pocket show", dur:"40", desc:"Roo + DJ. Os hits principais num set curto, ideal para dividir a noite com outras atrações.", preco:"" },
-  { nome:"Show completo", dur:"60", desc:"Roo + DJ + backing vocal. Repertório completo, entrada com intro e momento de interação com o público.", preco:"", top:true },
-  { nome:"Show com participação", dur:"75", desc:"Show completo com participação de parceiros do Distrito 7, conforme agenda.", preco:"" }
+  { nome:"Pocket show", dur:"30", desc:"Roo + DJ. Os hits principais num set curto, ideal para dividir a noite com outras atrações.", preco:"" },
+  { nome:"Show completo", dur:"60", desc:"Roo 45 min + DJ 15 min de pré e pós apresentação. Repertório completo, entrada com intro e momento de interação com o público.", preco:"", top:true },
+  { nome:"Show com participação", dur:"75", desc:"Show completo + DJ e participações para um repertório mais amplo, e divulgação de mais atrações no evento.", preco:"" }
 ];
 
 const FAIXAS = [
