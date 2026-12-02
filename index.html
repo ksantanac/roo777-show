@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Contrate o show do Roo777: trap, R&B e funk. Formatos, músicas, rider e orçamento pelo WhatsApp.">
+<meta name="description" content="Contrate o show do Roo777: trap e funk. Formatos, músicas, rider e orçamento pelo WhatsApp.">
 <meta property="og:title" content="Roo777 · Contrate o show">
-<meta property="og:description" content="Trap, R&B e funk. Formatos de show e orçamento direto pelo WhatsApp.">
-<meta property="og:image" content="https://roo777-show.vercel.app/fotos/palco-costas.jpg">
+<meta property="og:description" content="Trap e funk. Formatos de show e orçamento direto pelo WhatsApp.">
+<meta property="og:image" content="https://roo777-show.vercel.app/video/show-poster.jpg">
 <title>Roo777 · Contrate o show</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -296,6 +296,24 @@ form .btn-zap{justify-self:start}
 
 footer{border-top:0}
 
+
+/* Logo, vídeo do topo e foto do "Sobre" */
+.logo-img{height:30px;width:auto;display:block}
+.logo-rodape{height:22px;width:auto;display:inline-block;vertical-align:middle}
+.logo-barra{height:22px;width:auto;display:block;margin-bottom:2px}
+.hero .logo-hero{margin:0;line-height:0}
+.hero .logo-hero img{position:static;width:clamp(240px,52vw,640px);height:auto;object-fit:contain;filter:drop-shadow(0 10px 40px rgba(0,0,0,.7))}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-bg{display:none}
+@media(min-width:900px){
+  .hero-bg{display:block;position:absolute;inset:-60px;background:url("video/show-poster.jpg") center/cover;filter:blur(50px) saturate(1.2);opacity:.35}
+  .hero-video{left:auto;right:max(20px,calc((100vw - 1120px)/2 + 20px));width:auto;aspect-ratio:9/16;max-width:46%;object-position:50% 50%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(0deg,transparent 0,#000 18%);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(0deg,transparent 0,#000 18%);mask-composite:intersect}
+}
+@media(max-width:899px){.hero::after{background:linear-gradient(180deg,#06070BB3 0%,transparent 25%,transparent 40%,#06070B 94%)}}
+.sobre .foto img{object-position:50% 62%}
+
 /* Ajustes de celular */
 .linha-show.top h3::after{display:inline-block;white-space:nowrap}
 .hero .rotulo,.hero .sub{text-shadow:0 2px 12px rgba(0,0,0,.85)}
@@ -318,7 +336,7 @@ footer{border-top:0}
 
 <nav class="nav" aria-label="Seções">
   <div class="wrap"><div class="pilula">
-    <a class="logo cromo" href="#topo">ROO777</a>
+    <a class="logo" href="#topo"><img src="fotos/logo-roo.png" alt="Roo777" class="logo-img"></a>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#musica">Música</a></li>
@@ -331,11 +349,12 @@ footer{border-top:0}
 </nav>
 
 <header class="hero" id="topo">
-  <img src="fotos/palco-costas.jpg" alt="Roo777 de costas no palco, sob luz azul, diante do público">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <video class="hero-video" src="video/show.mp4" poster="video/show-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Trechos do Roo777 ao vivo em festival"></video>
   <div class="wrap">
     <span class="rotulo">Distrito 7 apresenta</span>
-    <h1 class="cromo">ROO777</h1>
-    <div class="sub"><span>Trap</span><span>R&amp;B</span><span>Funk</span><span>Zona Oeste · SP</span></div>
+    <h1 class="logo-hero"><img src="fotos/logo-roo.png" alt="Roo777"></h1>
+    <div class="sub"><span>Trap</span><span>Funk</span><span>Zona Oeste · SP</span></div>
     <div class="acoes">
       <a class="btn btn-azul" href="#formatos">Ver formatos de show</a>
       <a class="btn btn-linha" target="_blank" rel="noopener" href="https://open.spotify.com/artist/5RqgscTuqlmGGaE076Og2q">Ouvir no Spotify</a>
@@ -348,20 +367,20 @@ footer{border-top:0}
     <div><strong>43,4 mil</strong><span>ouvintes mensais no Spotify</span></div>
     <div><strong>7,3 mi</strong><span>de plays nos 5 sons mais ouvidos</span></div>
     <div><strong>2,6 mi</strong><span>de plays só em “Descomunal Funk”</span></div>
-    <div><strong>7,6 mil</strong><span>seguidores no Instagram</span></div>
+    <div><strong>220,2 mil</strong><span>seguidores nas redes sociais</span></div>
   </div></div>
 </section>
 
 <section class="sobre" id="sobre">
   <div class="texto">
     <span class="rotulo" style="margin-bottom:14px">Sobre o Roo</span>
-    <h2 class="titulo" style="margin-bottom:26px">Da zona oeste pro palco</h2>
-    <blockquote>Cresceu entre músicos da família e transformou isso em show: trap, R&amp;B e funk no mesmo set.</blockquote>
+    <h2 class="titulo" style="margin-bottom:26px">Da zona oeste pros palcos</h2>
+    <blockquote>Cresceu entre músicos da família e transformou isso em show: trap e funk no mesmo set.</blockquote>
     <p>Nascido e criado na zona oeste de São Paulo, Roo começou a lançar o próprio trabalho em 2021 e chamou atenção pelas letras, pelas melodias e pela facilidade de transitar entre estilos a cada projeto.</p>
-    <p>Com parceiros como Mene, 7hii e Moreir4, os singles de 2025 passaram de 7 milhões de reproduções. No palco, o repertório mistura os hits que o público já canta com lançamentos que ainda vão estourar.</p>
+    <p>Com parceiros como Kew, MC Vine7 e Yuri Redicopa, os singles de 2025 passaram de 7 milhões de reproduções. No palco, o repertório mistura os hits que o público já canta com lançamentos que ainda vão estourar.</p>
     <span class="assin">Roo777 · Distrito 7</span>
   </div>
-  <div class="foto"><img src="fotos/palco-luz.jpg" alt="Roo777 cantando com o microfone sob refletores azuis"></div>
+  <div class="foto"><img src="fotos/palco-publico.jpg" alt="Roo777 cantando agachado na beira do palco, cercado por celulares do público"></div>
 </section>
 
 <section class="secao" id="musica">
@@ -453,7 +472,7 @@ footer{border-top:0}
 
 <footer>
   <div class="wrap">
-    <span><span class="logo cromo">ROO777</span>&nbsp;&nbsp;© 2026 Roo Paulino · Distrito 7</span>
+    <span><img src="fotos/logo-roo.png" alt="Roo777" class="logo-rodape">&nbsp;&nbsp;© 2026 Roo Paulino · Distrito 7</span>
     <div class="redes">
       <a target="_blank" rel="noopener" href="https://open.spotify.com/artist/5RqgscTuqlmGGaE076Og2q">Spotify</a>
       <a target="_blank" rel="noopener" href="https://www.instagram.com/roopaulinoo/">Instagram</a>
@@ -463,7 +482,7 @@ footer{border-top:0}
 </footer>
 
 <div class="barra">
-  <div class="info"><b class="cromo">ROO777</b><span>Shows · Trap, R&amp;B e Funk</span></div>
+  <div class="info"><b><img src="fotos/logo-roo.png" alt="Roo777" class="logo-barra"></b><span>Shows · Trap e Funk</span></div>
   <a class="btn btn-zap" id="zap-barra" target="_blank" rel="noopener"></a>
 </div>
 
@@ -576,6 +595,11 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
     el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   });
 }
+
+/* Vídeo do topo: respeita "reduzir movimento" */
+(() => { const v = document.querySelector(".hero-video"); if (!v) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+  else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } })();
 </script>
 </body>
 </html>
