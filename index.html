@@ -219,12 +219,115 @@ footer .logo{font-family:var(--f-display);font-size:1.3rem;letter-spacing:.06em;
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 body{margin:0}
+
+/* ======================================================================
+   ACABAMENTO: cantos arredondados, vidro fosco e profundidade (3D)
+   ====================================================================== */
+:root{--raio:22px;--raio-p:14px;
+  --vidro:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  --borda-vidro:rgba(255,255,255,.12);
+  --sombra-funda:0 30px 60px -25px rgba(0,0,0,.85),0 12px 24px -12px rgba(0,0,0,.6);
+  --brilho-topo:inset 0 1px 0 rgba(255,255,255,.14)}
+
+/* Botões com volume */
+.btn{border-radius:999px;padding:15px 28px;letter-spacing:.12em;position:relative;isolation:isolate;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-azul{background:linear-gradient(180deg,#6A90FF 0%,#3A6BFF 45%,#2148E0 100%);color:#fff;border:1px solid #7FA0FF66;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 6px rgba(10,20,80,.35),0 12px 28px -10px rgba(47,98,255,.85),0 2px 4px rgba(0,0,0,.45)}
+.btn-azul:hover{background:linear-gradient(180deg,#7C9EFF 0%,#4775FF 45%,#2A52EA 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(10,20,80,.35),0 18px 40px -10px rgba(47,98,255,1),0 2px 4px rgba(0,0,0,.45)}
+.btn-linha{background:var(--vidro);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--brilho-topo),0 10px 26px -12px rgba(0,0,0,.7)}
+.btn-linha:hover{border-color:rgba(255,255,255,.45);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04))}
+.btn-zap{background:linear-gradient(180deg,#5BF08F 0%,#25D366 50%,#18A94F 100%);color:#042010;border:1px solid #8CF5B055;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,60,20,.3),0 12px 28px -10px rgba(37,211,102,.7)}
+.mini{border-radius:999px;background:var(--vidro);border-color:var(--borda-vidro)}
+
+/* Navegação em pílula flutuante */
+.nav .wrap{display:block}
+.nav .pilula{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 8px 8px 24px;border-radius:999px;
+  background:rgba(8,10,18,.45);border:1px solid var(--borda-vidro);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:var(--brilho-topo),0 20px 40px -20px rgba(0,0,0,.8)}
+.nav .btn{padding:11px 20px}
+
+/* Cartão de números flutuando sobre o hero */
+.faixa{background:transparent;border:0;position:relative;z-index:3;margin-top:-56px}
+.faixa .wrap{display:block}
+.num-card{display:grid;grid-template-columns:repeat(2,1fr);border-radius:var(--raio);overflow:hidden;
+  background:linear-gradient(160deg,rgba(28,36,66,.75),rgba(10,13,24,.85));border:1px solid var(--borda-vidro);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--brilho-topo),var(--sombra-funda)}
+@media(min-width:820px){.num-card{grid-template-columns:repeat(4,1fr)}}
+.faixa .num-card > div{padding:24px 24px 22px}
+.num-card > div + div{border-left:1px solid rgba(255,255,255,.07)}
+@media(max-width:819px){.num-card > div:nth-child(3){border-left:0}.num-card > div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}}
+.num-card strong{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(2.1rem,5vw,2.9rem);line-height:1;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff,#AFC2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num-card span{font-size:.82rem;color:var(--apagado)}
+.hero .wrap{padding-bottom:110px}
+
+/* Foto do "Sobre" com moldura arredondada */
+@media(min-width:860px){.sobre .foto{margin:40px max(20px,calc((100vw - 1120px)/2 + 20px)) 40px 0;border-radius:28px;box-shadow:var(--sombra-funda)}
+  .sobre .foto::after{background:linear-gradient(90deg,rgba(6,7,11,.55) 0%,transparent 40%)}}
+
+/* Clipe e músicas */
+.clipe{border-radius:var(--raio);border:1px solid var(--borda-vidro);box-shadow:var(--sombra-funda);transform-style:preserve-3d}
+.clipe .play{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);box-shadow:var(--brilho-topo),0 10px 30px rgba(0,0,0,.5)}
+.clipes a{padding:12px 14px;border:0;border-radius:var(--raio-p);transition:background .2s,color .2s}
+.clipes a:hover{background:rgba(255,255,255,.05)}
+.faixas{gap:8px}
+.faixas a{border-radius:var(--raio-p);background:var(--vidro);border:1px solid rgba(255,255,255,.07);box-shadow:var(--brilho-topo);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
+.faixas a:hover{transform:translateX(4px);border-color:rgba(127,160,255,.35);background:linear-gradient(160deg,rgba(47,98,255,.18),rgba(255,255,255,.03));
+  box-shadow:var(--brilho-topo),0 14px 30px -16px rgba(47,98,255,.7)}
+.faixas .bolinha{border:0;background:linear-gradient(180deg,#6A90FF,#2148E0);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px -4px rgba(47,98,255,.8)}
+.mais{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 20px;background:var(--vidro)}
+
+/* Painel de formatos em vidro */
+.painel{border-radius:28px;background:linear-gradient(160deg,rgba(20,26,48,.78),rgba(6,7,11,.88));border:1px solid var(--borda-vidro);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--brilho-topo),0 40px 80px -30px rgba(0,0,0,.9);overflow:hidden;padding-bottom:10px}
+.painel .cab{padding:30px 30px 0}
+.linha-show{margin:0 10px;padding:20px;border-top:0;border-radius:18px;transition:background .25s}
+.linha-show + .linha-show{margin-top:4px}
+.linha-show:hover{background:rgba(255,255,255,.04)}
+.linha-show.top{background:linear-gradient(120deg,rgba(47,98,255,.28),rgba(47,98,255,.05) 70%);border:1px solid rgba(127,160,255,.3);box-shadow:var(--brilho-topo)}
+.linha-show.top h3::after{border-radius:999px;padding:4px 9px;background:linear-gradient(180deg,#6A90FF,#2F62FF)}
+
+/* Cartões do contratante com inclinação 3D */
+.material{gap:16px;perspective:1200px}
+.mat{border-radius:var(--raio);border:1px solid var(--borda-vidro);box-shadow:var(--sombra-funda);
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;will-change:transform}
+.mat > *:not(img){transform:translateZ(30px)}
+.mat:hover{box-shadow:0 40px 70px -25px rgba(0,0,0,.9),0 0 0 1px rgba(127,160,255,.35),0 20px 50px -20px rgba(47,98,255,.45)}
+.mat i{display:inline-flex;align-self:flex-start;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+.precisa{gap:12px;border-top:0}
+.precisa div{padding:18px 20px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:var(--raio-p);background:var(--vidro);box-shadow:var(--brilho-topo)}
+
+/* Galeria com respiro e cantos */
+.galeria{gap:12px;padding:12px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px))}
+.galeria figure,.galeria .g-insta{border-radius:20px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.9)}
+.galeria .g-insta{background:linear-gradient(150deg,#6A90FF,#2148E0 60%,#14298A);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px -20px rgba(47,98,255,.7)}
+
+/* Formulário em cartão de vidro */
+form{padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--vidro);border:1px solid var(--borda-vidro);box-shadow:var(--brilho-topo),var(--sombra-funda)}
+input,select,textarea{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.35);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--azul);box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 0 0 4px rgba(47,98,255,.22)}
+.campo{gap:8px}
+.previa{border-radius:var(--raio-p);border:1px solid rgba(127,160,255,.2);border-left:3px solid var(--azul);background:rgba(0,0,0,.25)}
+form .btn-zap{justify-self:start}
+
+/* Barra do celular flutuante */
+.barra{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  padding:8px 8px 8px 18px;border-radius:999px;border:1px solid var(--borda-vidro);background:rgba(8,10,18,.7);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--brilho-topo),0 20px 40px -12px rgba(0,0,0,.9)}
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="Seções">
-  <div class="wrap">
+  <div class="wrap"><div class="pilula">
     <a class="logo cromo" href="#topo">ROO777</a>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
@@ -234,7 +337,7 @@ body{margin:0}
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn btn-azul" href="#contato">Contratar</a>
-  </div>
+  </div></div>
 </nav>
 
 <header class="hero" id="topo">
@@ -251,12 +354,12 @@ body{margin:0}
 </header>
 
 <section class="faixa" aria-label="Números">
-  <div class="wrap">
+  <div class="wrap"><div class="num-card">
     <div><strong>43,4 mil</strong><span>ouvintes mensais no Spotify</span></div>
     <div><strong>7,3 mi</strong><span>de plays nos 5 sons mais ouvidos</span></div>
     <div><strong>2,6 mi</strong><span>de plays só em “Descomunal Funk”</span></div>
     <div><strong>7,6 mil</strong><span>seguidores no Instagram</span></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="sobre" id="sobre">
@@ -470,6 +573,19 @@ $("copiar").addEventListener("click", () => {
   navigator.clipboard.writeText(fmtNum(WHATSAPP)).then(() => { $("copiado").textContent = "Copiado"; })
     .catch(() => { const r = document.createRange(); r.selectNodeContents($("num")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $("copiado").textContent = "Selecionado"; });
 });
+
+/* Inclinação 3D que segue o mouse (só em telas com mouse e sem "reduzir movimento") */
+if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+  document.querySelectorAll(".mat, .clipe").forEach(el => {
+    const forca = el.classList.contains("clipe") ? 4 : 9;
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * forca).toFixed(2)}deg) rotateY(${(x * forca).toFixed(2)}deg) translateY(-4px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+}
 </script>
 </body>
 </html>
