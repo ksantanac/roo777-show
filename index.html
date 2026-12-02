@@ -327,6 +327,20 @@ footer{border-top:0}
 .clipe .play{left:auto;right:22px;top:22px;transform:none;width:58px;height:58px}
 .clipe .info{justify-content:flex-start}
 
+/* Galeria: faixa do Instagram + 3 fotos */
+.galeria2{background:var(--preto)}
+.insta-faixa{display:block;background:var(--azul);color:#fff;transition:background .25s}
+.insta-faixa:hover{background:#4675FF}
+.insta-dentro{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px}
+.insta-faixa b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1;letter-spacing:.02em}
+.insta-faixa small{display:block;margin-top:6px;font-size:.88rem;opacity:.85}
+.insta-faixa i{font-style:normal;font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:12px 20px;border-radius:999px}
+.fotos3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.fotos3 figure{margin:0;overflow:hidden;aspect-ratio:2/3;max-width:100%}
+.fotos3 img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fotos3 figure:hover img{transform:scale(1.04)}
+@media(max-width:700px){.fotos3{grid-template-columns:1fr 1fr}.fotos3 figure:first-child{grid-column:1/-1;aspect-ratio:4/5}.fotos3 img{object-position:50% 35%}}
+
 /* Ajustes de celular */
 .linha-show.top h3::after{display:inline-block;white-space:nowrap}
 .hero .rotulo,.hero .sub{text-shadow:0 2px 12px rgba(0,0,0,.85)}
@@ -445,11 +459,18 @@ footer{border-top:0}
   </div>
 </section>
 
-<section class="galeria" aria-label="Fotos de show">
-  <figure class="g-grande"><img src="fotos/palco-costas.jpg" alt="Roo777 no palco de um festival"></figure>
-  <figure class="g-alta"><img src="fotos/palco-fumaca.jpg" alt="Roo777 cantando com fumaça no palco"></figure>
-  <figure><img src="fotos/microfone.jpg" alt="Roo777 de jaqueta, cantando ao microfone"></figure>
-  <a class="g-insta" target="_blank" rel="noopener" href="https://www.instagram.com/roopaulinoo/"><b>@roopaulinoo</b><span>Mais fotos e bastidores no Instagram</span></a>
+<section class="galeria2" aria-label="Fotos de show">
+  <a class="insta-faixa" target="_blank" rel="noopener" href="https://www.instagram.com/roopaulinoo/">
+    <span class="wrap insta-dentro">
+      <span><b>@roopaulinoo</b><small>Mais fotos e bastidores no Instagram</small></span>
+      <i>Seguir no Instagram →</i>
+    </span>
+  </a>
+  <div class="fotos3">
+    <figure><img src="fotos/galeria-publico.jpg" alt="Roo777 de braço erguido no palco, com o público iluminando com celulares" loading="lazy"></figure>
+    <figure><img src="fotos/galeria-palco.jpg" alt="Roo777 cantando em palco de festival com telão vermelho" loading="lazy"></figure>
+    <figure><img src="fotos/galeria-arena.jpg" alt="Roo777 e parceiros no palco central de uma casa de show lotada" loading="lazy"></figure>
+  </div>
 </section>
 
 <section class="secao" id="contato">
