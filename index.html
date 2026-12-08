@@ -377,6 +377,12 @@ footer{border-top:0}
 @media(max-width:859px){.sobre .foto::after{background:linear-gradient(180deg,var(--preto) 0%,transparent 22%,transparent 80%,var(--preto) 100%)}}
 .fotos3::before{content:"";position:absolute;inset:0 0 auto 0;height:28%;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--preto),rgba(6,7,11,0))}
 .fotos3::after{height:45%;background:linear-gradient(0deg,var(--preto) 0%,rgba(6,7,11,.7) 35%,rgba(6,7,11,0) 100%);z-index:1}
+
+/* Rolagem página a página (encaixa em cada seção) */
+@media(min-width:900px) and (min-height:560px){html{scroll-snap-type:y mandatory}}
+@media(max-width:899px){html{scroll-snap-type:y proximity}}
+.hero,.faixa,#musica,.formatos,#material,.galeria2,#contato{scroll-snap-align:start}
+footer{scroll-snap-align:end}
 </style>
 </head>
 <body>
