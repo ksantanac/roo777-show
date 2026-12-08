@@ -379,7 +379,6 @@ footer{border-top:0}
 .fotos3::after{height:45%;background:linear-gradient(0deg,var(--preto) 0%,rgba(6,7,11,.7) 35%,rgba(6,7,11,0) 100%);z-index:1}
 
 /* Rolagem página a página (encaixa em cada seção) */
-@media(min-width:900px) and (min-height:560px){html{scroll-snap-type:y mandatory}}
 @media(max-width:899px){html{scroll-snap-type:y proximity}}
 .hero,.faixa,#musica,.formatos,#material,.galeria2,#contato{scroll-snap-align:start}
 footer{scroll-snap-align:end}
@@ -664,6 +663,43 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
   const icone = () => { b.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' : '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; b.setAttribute("aria-label", v.paused ? "Tocar vídeo" : "Pausar vídeo"); };
   v.addEventListener("play", icone); v.addEventListener("pause", icone); icone();
   b.addEventListener("click", () => { if (v.paused) { delete v.dataset.parado; tocar(); } else { v.dataset.parado = "1"; v.pause(); } });
+})();
+
+/* Rolagem página a página no computador: ao chegar no fim de uma seção, o próximo giro da roda desliza sozinho até a seguinte */
+(() => {
+  const els = [".hero",".faixa","#musica",".formatos","#material",".galeria2","#contato"].map(q => document.querySelector(q)).filter(Boolean);
+  let animando = false;
+  const ir = (alvo) => {
+    animando = true;
+    const ini = scrollY, dist = alvo - ini, dur = 750, t0 = performance.now();
+    document.documentElement.style.scrollBehavior = "auto";
+    const passo = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+      scrollTo(0, ini + dist * e);
+      if (k < 1) requestAnimationFrame(passo);
+      else { document.documentElement.style.scrollBehavior = ""; setTimeout(() => animando = false, 120); }
+    };
+    requestAnimationFrame(passo);
+  };
+  addEventListener("wheel", (e) => {
+    if (innerWidth < 900 || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    if (animando) { e.preventDefault(); return; }
+    const y = scrollY, H = innerHeight, fim = document.documentElement.scrollHeight - H;
+    const tops = els.map(el => Math.round(el.getBoundingClientRect().top + y));
+    let i = 0; tops.forEach((t, n) => { if (t <= y + 4) i = n; });
+    let alvo = null;
+    if (e.deltaY > 0) {
+      const prox = tops[i + 1];
+      if (prox === undefined) return;
+      if (y + H >= prox - 4) alvo = prox;
+    } else {
+      if (y - tops[i] <= 4) { if (i === 0) return; alvo = Math.max(tops[i - 1], tops[i] - H); }
+      else if (y + e.deltaY < tops[i]) alvo = tops[i];
+    }
+    if (alvo === null) return;
+    e.preventDefault();
+    ir(Math.max(0, Math.min(alvo, fim)));
+  }, { passive: false });
 })();
 </script>
 </body>
